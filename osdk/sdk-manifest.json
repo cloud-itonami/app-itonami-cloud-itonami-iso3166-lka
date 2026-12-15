@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166Lka",
+  "ontologySha256": "c501ab5434aef9d667131537d17af49b9a013aaa6fb9597d028cccf28cdece2f",
+  "ontologyMetadataSha256": "d6c7eccc58b7eebbf3edf8db51b6878a8d6e4a0f6ebb44e90345a5cfe4e393ff",
+  "sdkTreeSha256": "b5a61538a897d31779184fbf2b27b950acd7e4a6f0722fcd5f05f51bfa1bc780",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e64b6c8270a16aa4df3fa01d1f2a3ce330b2835464a0bd964798ea6e757efe95"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "966391f50035413b9e98ab1186b5c26aa9232edcb01c2393063379d798f8173f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9167ea46287db4a17b4ec66f4355946134a211c07bc9d351399c9bad84f5e893"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorDecision.ts",
+      "sha256": "6326c52be44efe0539db8a39e39d01c40fad4a92638ab2a2689dae5306b70363"
+    },
+    {
+      "path": "sdk/ontology/actions/generateEngagementSummary.ts",
+      "sha256": "24b5f87f5c6fc10d2580d21810f8ed77595fbc31daee5a76e199e69ade1264de"
+    },
+    {
+      "path": "sdk/ontology/actions/holdFiling.ts",
+      "sha256": "088a735820ae7f871641242c091a743d7be09beb67ab2d2ae1df104bda9fcca9"
+    },
+    {
+      "path": "sdk/ontology/actions/performJurisdictionAssessment.ts",
+      "sha256": "aec0ff2c2ce68461a4c74556a8e4c798f70086112b25c089c6d53813abbe0255"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "ee0b94d3f40b9634e7f3bfbdd382b6a54fbe40475df09eff14852366e26abb6d"
+    },
+    {
+      "path": "sdk/ontology/actions/submitFiling.ts",
+      "sha256": "80c459b51e9d403148a7420668313527bba0eb7888f76e89dd6193b05bcee75a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8997a4bae57b802d62869271bbcda4d91b8da6ea05ed81a528721304f3c6263a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d48f16f92ad41e10ae37ff1c0a88b5f4b3afd55c300988d727bbcabe517fdd83"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "d9cfc1c6762cdb20b914320542327605eacdef890840e057d29532005baf386b"
+    },
+    {
+      "path": "sdk/ontology/objects/EngagementSummary.ts",
+      "sha256": "85be493fd167b572ee73fac522d7f533267d6b65bdf2c7dd856e7e8be74d77b5"
+    },
+    {
+      "path": "sdk/ontology/objects/FilingRecord.ts",
+      "sha256": "e62c7af5c4a642475b7f7f59f646c1d9985658d75e432090b21aea0011d99c6c"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "17076c4101fefa369efe53a173e566154e1c0aa7a556cee7d17e930dabd89f6c"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "5b80a3ad1e3202cb4b5f6bdab64a732a6a7bdde3fd29b91acf511b2c74893b99"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorEntity.ts",
+      "sha256": "484e30bcfe533a7a9be1ddc669f6f000dff2e10872f6c661aa65fdee592a46af"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
