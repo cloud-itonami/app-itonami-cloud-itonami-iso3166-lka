@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-lka
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.marketentrycompliancelka.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-lka")
+  (:iri-base "https://itonami.cloud/ns/market-entry-compliance-lka#")
+
+  (class :market-entry-compliance-lka/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-lka/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-lka/entityId)
+    (:required [:market-entry-compliance-lka/entityId :market-entry-compliance-lka/legalName :market-entry-compliance-lka/iso3166Code :market-entry-compliance-lka/registrationType :market-entry-compliance-lka/incorporatedAt :market-entry-compliance-lka/isActive])
+    (:invariant "An operator must have a valid ISO 3166 LKA domicile code and be in :incorporated state before any filing can be drafted.")
+    (:meaning "Entity that seeks public-procurement registration or foreign direct investment in Sri Lanka"))
+
+  (class :market-entry-compliance-lka/FilingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-lka/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-lka/filingId)
+    (:required [:market-entry-compliance-lka/filingId :market-entry-compliance-lka/filingType :market-entry-compliance-lka/status :market-entry-compliance-lka/submittedAt :market-entry-compliance-lka/requiresApproval :market-entry-compliance-lka/draftedAt :market-entry-compliance-lka/entityId :market-entry-compliance-lka/summaryId])
+    (:invariant "A filing transitions only through :draft -> :submitted -> :governed -> :committed | :held | :rejected; no backward transitions are permitted")
+    (:meaning "State machine governing the progression of a regulatory filing from draft through submission to final disposition"))
+
+  (class :market-entry-compliance-lka/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-lka/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-lka/decisionId)
+    (:required [:market-entry-compliance-lka/decisionId :market-entry-compliance-lka/outcome :market-entry-compliance-lka/rationale :market-entry-compliance-lka/decidedAt :market-entry-compliance-lka/riskScore :market-entry-compliance-lka/isAutomated :market-entry-compliance-lka/filingId])
+    (:invariant "Every filing with :requiresApproval=true must receive a GovernorDecision before reaching :committed state; automated decisions below risk th")
+    (:meaning "Independent automated + human-review authority that assesses, approves, or holds each filing"))
+
+  (class :market-entry-compliance-lka/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-lka/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-lka/ledgerEntryId)
+    (:required [:market-entry-compliance-lka/ledgerEntryId :market-entry-compliance-lka/eventType :market-entry-compliance-lka/occurredAt :market-entry-compliance-lka/actorId :market-entry-compliance-lka/payloadHash :market-entry-compliance-lka/decisionId])
+    (:invariant "Ledger entries are immutable once written; each entry's payloadHash must chain to the previous entry's hash to ensure tamper-evidence.")
+    (:meaning "Append-only, hash-chained record of all state transitions, decisions, and interrupts"))
+
+  (class :market-entry-compliance-lka/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-lka/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-lka/assessmentId)
+    (:required [:market-entry-compliance-lka/assessmentId :market-entry-compliance-lka/jurisdictionCode :market-entry-compliance-lka/regulatoryBody :market-entry-compliance-lka/complianceScore :market-entry-compliance-lka/assessedAt :market-entry-compliance-lka/isEligible :market-entry-compliance-lka/entityId])
+    (:invariant "An operator cannot submit a filing for a jurisdiction where their complianceScore is below 0.5 without a governor override and documented ra")
+    (:meaning "Regulatory eligibility gate that determines whether an operator may proceed with a specific filing type"))
+
+  (class :market-entry-compliance-lka/EngagementSummary
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-lka/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-lka/summaryId)
+    (:required [:market-entry-compliance-lka/summaryId :market-entry-compliance-lka/generatedAt :market-entry-compliance-lka/recommendedFilings :market-entry-compliance-lka/estimatedTimelineDays :market-entry-compliance-lka/isFinalized])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An LLM-generated summary of a market-entry engagement, including recommended filings, timeline, and strategic guidance."))
+
+  (relation :market-entry-compliance-lka/operatorHasFiling
+    (:from :market-entry-compliance-lka/OperatorEntity)
+    (:to :market-entry-compliance-lka/FilingRecord)
+    (:foreign-key :market-entry-compliance-lka/entityId))
+
+  (relation :market-entry-compliance-lka/filingHasGovernorDecision
+    (:from :market-entry-compliance-lka/FilingRecord)
+    (:to :market-entry-compliance-lka/GovernorDecision)
+    (:foreign-key :market-entry-compliance-lka/filingId))
+
+  (relation :market-entry-compliance-lka/governorDecisionAppendedToLedger
+    (:from :market-entry-compliance-lka/GovernorDecision)
+    (:to :market-entry-compliance-lka/AuditLedgerEntry)
+    (:foreign-key :market-entry-compliance-lka/decisionId))
+
+  (relation :market-entry-compliance-lka/operatorSubjectToAssessment
+    (:from :market-entry-compliance-lka/OperatorEntity)
+    (:to :market-entry-compliance-lka/JurisdictionAssessment)
+    (:foreign-key :market-entry-compliance-lka/entityId))
+
+  (relation :market-entry-compliance-lka/engagementCoversFiling
+    (:from :market-entry-compliance-lka/EngagementSummary)
+    (:to :market-entry-compliance-lka/FilingRecord)
+    (:foreign-key :market-entry-compliance-lka/summaryId))
+
+  (action :market-entry-compliance-lka/submit-filing
+    (:target :market-entry-compliance-lka/FilingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a drafted filing to the relevant Sri Lankan government authority, triggering governor assessment."))
+
+  (action :market-entry-compliance-lka/approve-governor-decision
+    (:target :market-entry-compliance-lka/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human governor approves a held decision requiring sign-off, allowing the filing to proceed to commit."))
+
+  (action :market-entry-compliance-lka/hold-filing
+    (:target :market-entry-compliance-lka/FilingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Place a filing on hold pending additional documentation or governor review, appending to the audit ledger."))
+
+  (action :market-entry-compliance-lka/generate-engagement-summary
+    (:target :market-entry-compliance-lka/EngagementSummary)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invoke the MarketEntry-LLM to produce a strategic engagement summary for an operator's market-entry plan."))
+
+  (action :market-entry-compliance-lka/record-audit-entry
+    (:target :market-entry-compliance-lka/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable entry to the audit ledger capturing a state transition or decision event."))
+
+  (action :market-entry-compliance-lka/perform-jurisdiction-assessment
+    (:target :market-entry-compliance-lka/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the jurisdiction assessment superstep to evaluate regulatory requirements and operator eligibility."))
+
+)
