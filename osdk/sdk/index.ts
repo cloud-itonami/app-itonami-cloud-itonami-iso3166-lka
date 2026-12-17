@@ -1,23 +1,16 @@
-export {
-  approveGovernorDecision,
-  generateEngagementSummary,
-  holdFiling,
-  performJurisdictionAssessment,
-  recordAuditEntry,
-  submitFiling,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  EngagementSummary,
-  FilingRecord,
-  GovernorDecision,
-  JurisdictionAssessment,
-  OperatorEntity,
+  RepositoryAnchor,
+  Iso3166LkaConceptNode,
+  Iso3166LkaCrosswalkEdge,
+  Iso3166LkaReceipt,
+  Iso3166LkaSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
